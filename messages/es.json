@@ -3,7 +3,7 @@
   "name": "Mahshid Kasiri",
   "role": "Frontend Engineering · Design · Product Thinking",
   "hero1": "Entiendo la complejidad.",
-  "hero2": "Construyo simplicidad.",
+  "hero2": "Construyo simplicidad!",
   "sculptureTitle": "La simplicidad no es casualidad",
   "sculptureCaption": "Detrás de cada experiencia simple hay una serie de decisiones complejas y bien pensadas.",
   "heroText": "Me gusta entender problemas complejos, diseñar soluciones y construir experiencias tan intuitivas que las personas nunca tengan que lidiar con la complejidad que hay detrás.",
@@ -142,7 +142,7 @@
       "summary": "Desarrollo el frontend de dos productos ERP internacionales y lidero al equipo de frontend.",
       "highlights": [
         "Desarrollar paneles de administración, tienda y clientes, con flujos de ventas, inventario, producción, envíos y servicio de campo.",
-        "Creé un constructor de sitios web y colaboré con el equipo en el desarrollo de un servicio de correo electrónico.",
+        "Diseñar e implementar por completo el constructor de sitios, el servicio de correo y la matriz de productos.",
         "Guiar la arquitectura frontend, revisar código y coordinar la entrega de funcionalidades."
       ]
     },
