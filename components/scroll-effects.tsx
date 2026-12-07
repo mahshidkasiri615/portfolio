@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect} from 'react';
+import 'lenis/dist/lenis.css';
 import {takeLocaleScroll} from '@/lib/locale-scroll';
 
 function restoreWindowScroll(y: number) {
@@ -34,7 +35,12 @@ export function ScrollEffects() {
       if (current !== run) return;
       gsap.registerPlugin(ScrollTrigger);
       const lenis = matchMedia('(pointer:fine)').matches
-        ? new Lenis({autoRaf: true, smoothWheel: true})
+        ? new Lenis({
+            autoRaf: true,
+            smoothWheel: true,
+            lerp: 0.1,
+            wheelMultiplier: 1,
+          })
         : null;
       if (saved != null) {
         restoreWindowScroll(saved);

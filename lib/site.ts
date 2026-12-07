@@ -4,7 +4,7 @@ export const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://local
 export const languages = Object.fromEntries([...locales.map(locale => [locale, new URL('/'+locale, siteUrl).href]), ['x-default',new URL('/en',siteUrl).href]]);
 export const contactEmail = process.env.PORTFOLIO_EMAIL || 'mahshidkasiri615@gmail.com';
 export const contactPhone = '09375868599';
-export const telegramUsername = 'mahshid_kasiri';
+export const telegramUsername = 'mahshid_kasirii';
 
 export const contact = {
   email: `mailto:${contactEmail}`,

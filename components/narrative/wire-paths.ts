@@ -90,28 +90,33 @@ function findCrossings(strands:Strand[],profile:ReturnType<typeof makeBend>){
 function sweepFromHero(mouth:Point,exit:Point,heroEnd:number,width:number,index:number){
   const [x,y]=mouth;
   const available=width-x-5;
-  const fan=(index-1.5)*Math.min(4,available*.06);
-  const stemX=x+Math.min(55,available*.58)-fan;
-  const loopWidth=Math.min(37,available*.29);
-  const loopY=heroEnd-14+fan;
-  const loopHeight=Math.min(36,available*.53);
-  const acrossY=heroEnd+66-fan;
+  const fan=(index-1.5)*Math.min(4.5,available*.065);
+  const stemX=x+Math.min(55,available*.49)-fan;
+  const loopSize=Math.min(70,available*.38);
+  const loopY=heroEnd+7+fan;
+  const acrossY=heroEnd+66+fan;
   const landingX=exit[0];
   const corner=Math.min(56,width*.09);
-  const crossingWidth=stemX-landingX;
-  const curves:Curve[]=[
-    [[x+(stemX-x)*.89,y],[stemX,y+17],[stemX,y+Math.min(74,available*.93)]],
-    [[stemX,loopY-124],[stemX+4,loopY-68],[stemX-6,loopY-27]],
-    [[stemX-12,loopY-2],[stemX+loopWidth,loopY-37],[stemX+loopWidth,loopY+3]],
-    [[stemX+loopWidth,loopY+loopHeight],[stemX+12,loopY+loopHeight],[stemX-10,loopY+loopHeight]],
-    [[stemX-33,loopY+loopHeight],[stemX-22,loopY-10],[stemX-9,loopY-10]],
-    [[stemX+9,loopY-10],[stemX-19,acrossY-17],[stemX-crossingWidth*.19,acrossY-9]],
-    [[stemX-crossingWidth*.38,acrossY+4],[landingX+crossingWidth*.25,acrossY+3],[landingX+corner,acrossY-12]],
-    [[landingX+corner*.22,acrossY-12],[landingX,acrossY-4],[landingX,exit[1]]],
-  ];
+  const knot=([u,v]:Point):Point=>[stemX+u*loopSize,loopY+v*loopSize];
+  const round=(curve:Curve)=>cubic([knot(curve[0]),knot(curve[1]),knot(curve[2])]);
+  // The incoming leg crosses the return before opening into the wider sweep.
+  const overpass=round([[.08,-.24],[.24,-.05],[.45,.12]]);
+  const rounding=[
+    round([[.64,.27],[.97,.25],[.98,-.05]]),
+    round([[.99,-.35],[.74,-.55],[.48,-.48]]),
+    round([[.22,-.41],[.19,-.12],[.07,.15]]),
+    round([[-.05,.42],[-.26,.52],[-.54,.59]]),
+  ].join('');
+  const approach=Math.min(68,available*.80,(loopY-y)*.45);
   return {
-    heroPath:`M${point(mouth)}${curves.map(cubic).join('')}`,
-    heroLead:`M${point(mouth)}${cubic(curves[0])}`,
+    heroPath:`M${point(mouth)}${cubic([[x+(stemX-x)*.81,y],[stemX,y+approach*.37],[stemX,y+approach]])}${cubic([
+      [stemX,loopY-loopSize*1.52],knot([-.08,-.54]),knot([0,-.39]),
+    ])}${overpass}${rounding}${cubic([
+      knot([-.82,.66]),[landingX+corner,acrossY+10],[landingX+corner*.48,acrossY+18],
+    ])}${cubic([
+      [landingX+corner*.12,acrossY+24],[landingX,acrossY+36],exit,
+    ])}`,
+    heroCrossing:`M${point(knot([0,-.39]))}${overpass}`,
   };
 }
 
@@ -153,8 +158,9 @@ export function traceWires(width:number,hero:Box,dock:Box,switchbacks:Switchback
   const artHeight=artWidth*740/960;
   const artLeft=hero.x+(hero.width-artWidth)/2;
   const artTop=hero.y+(hero.height-artHeight)/2;
-  const leadX=artLeft+artWidth*heroPorts[0][0]-5;
-  const leadFade=Math.min(38,(width-leadX)*.38);
+  const leadX=artLeft+artWidth*heroPorts[0][0]-2;
+  // Match the poster's 0.076-unit diameter in its projected view.
+  const heroGauge=artWidth*.076/(7.4*960/740)-.45;
   const departure=heroEnd+116;
   const bends=switchbacks.filter(({y,height})=>y>departure+20&&y+height<dockTop-65);
   const profiles=bends.map((bend,index)=>makeBend(sides[index%2],sides[1-index%2],bend));
@@ -163,28 +169,25 @@ export function traceWires(width:number,hero:Box,dock:Box,switchbacks:Switchback
   const wires=ports.map((socket,index)=>{
     const offset=(1.5-index)*spacing;
     const [,portY]=heroPorts[index];
-    // Hide the SVG end beneath the rounded poster jacket at the join.
+    // The SVG's round cap overlaps the poster's open end.
     const mouth:Point=[leadX,artTop+artHeight*portY];
     const start:Point=[sides[0]+offset,departure];
     const heroSweep=sweepFromHero(mouth,start,heroEnd,width,index);
     let path=`M${point(start)}`;
-    const turns=bundles.map(bundle=>{
-      const {first,segment,motion}=drawStrand(bundle[index]);
+    for(const bundle of bundles){
+      const {first,segment}=drawStrand(bundle[index]);
       path+=`L${point(first)}${segment}`;
-      return motion;
-    });
+    }
 
     const lane=sides[bends.length%2]+offset;
     path+=sweepIntoDock(lane,socket,ports[0],dockTop,width,index);
-    return {...heroSweep,path,turns};
+    return {...heroSweep,path};
   });
 
   const turns=bends.map((bend,index)=>{
     const guideAt=.82;
     const guide=profiles[index](guideAt);
     return {
-      y:profiles[index](.5).y,
-      paths:[wires[0].turns[index],wires[2].turns[index]],
       crossings:findCrossings(bundles[index],profiles[index]),
       guide:bend.guide?{
         x:guide.x,y:guide.y,span:spacing*(1+bend.spread*Math.sin(Math.PI*guideAt)**2)*3+10,
@@ -209,5 +212,5 @@ export function traceWires(width:number,hero:Box,dock:Box,switchbacks:Switchback
     {y:dockTop-12,opacity:.9},
     {y:ports[0][1]-28,opacity:1},
   ].sort((a,b)=>a.y-b.y);
-  return {wires,turns,stops,lead:{x:leadX,fade:leadFade,limit:heroEnd}};
+  return {wires,turns,stops,heroGauge};
 }

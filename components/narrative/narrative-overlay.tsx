@@ -1,7 +1,8 @@
 'use client';
 
-import {useEffect,useId,useRef,useState} from 'react';
+import {useEffect,useId,useRef,useState,type CSSProperties} from 'react';
 import {traceWires} from './wire-paths';
+import {animateDock} from './animate-dock';
 
 const turnSections=[
   {selector:'#about',spread:1.08},
@@ -39,6 +40,7 @@ export function NarrativeOverlay(){
       const before=section?.previousElementSibling;
       return section&&before?[{section,before,shape}]:[];
     });
+    const stopDock=animateDock(dock,document.documentElement.dir==='rtl');
     let frame=0;
 
     const measure=()=>{
@@ -67,54 +69,22 @@ export function NarrativeOverlay(){
     [page,hero,tangle,contact,dock,...sections.flatMap(({section,before})=>[section,before])].forEach(element=>resize.observe(element));
     frame=requestAnimationFrame(measure);
     return ()=>{
+      stopDock?.();
       resize.disconnect();
       cancelAnimationFrame(frame);
     };
   },[]);
 
-  useEffect(()=>{
-    if(!layout)return;
-    const preference=matchMedia('(prefers-reduced-motion: reduce)');
-    const markers=root.current?.querySelectorAll('.narrative-turn-marker');
-    if(!markers)return;
-
-    const observer=new IntersectionObserver(entries=>{
-      for(const entry of entries){
-        entry.target.parentElement?.toggleAttribute('data-active',entry.isIntersecting&&!preference.matches);
-      }
-    },{rootMargin:'-12% 0px -14% 0px'});
-
-    const sync=()=>{
-      observer.disconnect();
-      for(const marker of markers){
-        marker.parentElement?.removeAttribute('data-active');
-        if(!preference.matches)observer.observe(marker);
-      }
-    };
-    sync();
-    preference.addEventListener('change',sync);
-    return ()=>{
-      observer.disconnect();
-      preference.removeEventListener('change',sync);
-    };
-  },[layout]);
 
   return <div className="narrative-thread" ref={root} aria-hidden="true">
     {layout&&<>
       <svg viewBox={`0 0 ${layout.width} ${layout.height}`} focusable="false">
         <defs>
-          {layout.route.wires.map(({heroPath,heroLead,path},index)=><g key={index}>
+          {layout.route.wires.map(({heroPath,heroCrossing,path},index)=><g key={index}>
             <path id={`${id}-hero-wire-${index}`} d={heroPath}/>
-            <path id={`${id}-hero-lead-${index}`} d={heroLead}/>
+            <path id={`${id}-hero-crossing-${index}`} d={heroCrossing}/>
             <path id={`${id}-wire-${index}`} d={path}/>
           </g>)}
-          <linearGradient id={`${id}-lead-fade`} gradientUnits="userSpaceOnUse" x1={layout.route.lead.x} x2={layout.route.lead.x+layout.route.lead.fade} y1="0" y2="0">
-            <stop stopColor="white"/>
-            <stop offset="1" stopColor="white" stopOpacity="0"/>
-          </linearGradient>
-          <mask id={`${id}-lead-mask`} maskUnits="userSpaceOnUse" x={layout.route.lead.x-5} y="0" width={layout.route.lead.fade+5} height={layout.route.lead.limit}>
-            <rect x={layout.route.lead.x-5} y="0" width={layout.route.lead.fade+5} height={layout.route.lead.limit} fill={`url(#${id}-lead-fade)`}/>
-          </mask>
           {strokeFinishes.map(({key,tone,finish})=><linearGradient key={key} id={`${id}-${key}`} className="narrative-cable" data-tone={tone} data-finish={finish} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2={layout.height}>
             {layout.route.stops.map(({y,opacity},index)=><stop key={index} offset={Math.max(0,Math.min(1,y/layout.height))} stopOpacity={opacity}/>)}
           </linearGradient>)}
@@ -130,10 +100,10 @@ export function NarrativeOverlay(){
             <rect x="-4" y={-guide.span/2+1} width="8" height={guide.span} rx="3" className="narrative-guide-shadow"/>
             <rect x="-4" y={-guide.span/2} width="8" height={guide.span} rx="3" fill={`url(#${id}-satin)`} className="narrative-guide-shell"/>
           </g>)}
-          {layout.route.wires.flatMap((_,index)=>['hero-wire','hero-lead','wire'].map(part=>{
+          {['wire','hero-wire','hero-crossing'].flatMap(part=>layout.route.wires.map((_,index)=>{
             const href=`#${id}-${part}-${index}`;
-            const mask=part==='hero-lead'?`url(#${id}-lead-mask)`:undefined;
-            return <g key={`${part}-${index}`} className="narrative-cable" data-part={part} data-tone={jacketTones[index]} mask={mask}>
+            const style=part==='wire'?undefined:{'--cable-gauge':`${layout.route.heroGauge}px`} as CSSProperties;
+            return <g key={`${part}-${index}`} className="narrative-cable" data-part={part} data-tone={jacketTones[index]} style={style}>
               <use href={href} stroke={`url(#${id}-depth)`} className="narrative-cable-shadow"/>
               <use href={href} stroke={`url(#${id}-depth)`} className="narrative-cable-edge"/>
               <use href={href} stroke={`url(#${id}-${jacketTones[index]})`} className="narrative-cable-body"/>
@@ -148,15 +118,6 @@ export function NarrativeOverlay(){
           </g>))}
         </g>
       </svg>
-      <div className="narrative-turns">
-        {layout.route.turns.map(({y,paths},index)=><div className="narrative-turn" key={index}>
-          <i className="narrative-turn-marker" style={{top:y}}/>
-          {paths.map((path,track)=><span key={track} className="narrative-glint" style={{
-            offsetPath:`path("${path}")`,
-            animationDuration:`${Math.min(3.4,1.2+layout.width/680)}s`,
-          }}/>)}
-        </div>)}
-      </div>
     </>}
   </div>;
 }

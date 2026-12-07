@@ -16,11 +16,13 @@ export function ContactSculpture(){
         {/* Work along the output axis so the jacket can grow without moving the frame or stretching the pins. */}
         <g transform="translate(784 230) rotate(-21.85)">
           <use href="#contact-poster" clipPath="url(#contact-poster-body)"/>
-          <g transform={`translate(${jacketStart} 0) scale(${jacketScale} 1) translate(${-jacketStart} 0)`}>
-            <use href="#contact-poster" clipPath="url(#contact-poster-jackets)"/>
-          </g>
-          <g transform={`translate(${extension} 0)`}>
-            <use href="#contact-poster" clipPath="url(#contact-poster-tips)"/>
+          <g data-dock-flex data-base={jacketStart} data-tip={tipStart+extension}>
+            <g data-dock-jacket>
+              <use href="#contact-poster" clipPath="url(#contact-poster-jackets)" transform={`translate(${jacketStart} 0) scale(${jacketScale} 1) translate(${-jacketStart} 0)`}/>
+            </g>
+            <g data-dock-tips>
+              <use href="#contact-poster" clipPath="url(#contact-poster-tips)" transform={`translate(${extension} 0)`}/>
+            </g>
           </g>
         </g>
       </svg>

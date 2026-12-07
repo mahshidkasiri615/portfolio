@@ -10,6 +10,7 @@ import {SectionNavigation} from '@/components/section-navigation';
 import {ThemeToggle} from '@/components/theme-toggle';
 import {ScrollEffects} from '@/components/scroll-effects';
 import {NarrativeOverlay} from '@/components/narrative/narrative-overlay';
+import {HeroCables} from '@/components/narrative/hero-cables';
 import {ContactSection} from '@/components/contact-section';
 import {AboutSection} from '@/components/about-section';
 import {SelectedProjectsSection} from '@/components/projects/selected-projects';
@@ -88,7 +89,7 @@ export default async function Portfolio({params}:{params:Promise<{locale:string}
           <div className="hero-actions entrance"><a className="primary" href="#work">{t('workAction')}<ArrowDownRight className="directional" size={17}/></a><a className="text-action" href="#contact">{t('contactAction')}<ArrowUpRight className="directional" size={16}/></a></div>
         </div>
         <figure className="hero-figure">
-          <div className="hero-wire-stage" aria-hidden="true"/>
+          <HeroCables/>
           <figcaption><strong>{t('sculptureTitle')}</strong> <span>{t('sculptureCaption')}</span></figcaption>
         </figure>
         <a className="scroll-link" href="#about"><ArrowDown size={15}/><span>{t('scroll')}</span></a>
