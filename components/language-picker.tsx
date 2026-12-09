@@ -16,7 +16,7 @@ function switchLocale(next: Locale, pathname: string, router: ReturnType<typeof 
     '; Path=/; Max-Age=31536000; SameSite=Lax' +
     (location.protocol === 'https:' ? '; Secure' : '');
   saveLocaleScroll();
-  const localized = pathname.replace(/^\/[^/]+/, '/' + next) + location.search;
+  const localized = pathname.replace(/^\/[^/]+/, '/' + next) + location.search + location.hash;
   router.replace(localized, {scroll: false});
 }
 

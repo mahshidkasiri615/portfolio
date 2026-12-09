@@ -112,4 +112,15 @@ test('theme follows system until changed and persists across locales',async({pag
   await page.getByRole('button',{name:'تم شب'}).click();
   await expect(root).toHaveAttribute('data-theme','dark');
   await expect(root).toHaveCSS('background-color',darkBackground);
+
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('.nav-menu-toggle').click();
+  const drawerToggle=page.locator('.nav-drawer .theme-toggle');
+  await expect(drawerToggle).toHaveAttribute('aria-pressed','true');
+  await drawerToggle.click();
+  await expect(root).toHaveAttribute('data-theme','light');
+  await page.locator('.nav-drawer-close').click();
+
+  await page.setViewportSize({width:1280,height:720});
+  await expect(page.locator('.nav-preferences .theme-toggle')).toHaveAttribute('aria-pressed','false');
 });
