@@ -36,48 +36,86 @@ test('the project gallery opens the selected case study',async({page})=>{
   await expect(page).toHaveURL(/\/en\/projects\/lyndom$/);
   await expect(page.locator('#panels h3')).toHaveText(['Store','Management','Client']);
 });
-test('interactive demos calculate totals and let visitors try the workflow and visual controls',async({page})=>{
+test('experience lab runs the six demos without moving the page layout',async({page})=>{
+  test.setTimeout(60_000);
+  await page.setViewportSize({width:1440,height:900});
   await page.goto('/en#lab');
-  const showcase=page.getByRole('region',{name:'See what I can build'});
-  const panel=showcase.getByRole('tabpanel');
-  await expect(panel.getByRole('status')).toHaveText('$156.00');
-  await panel.getByRole('spinbutton',{name:/Quantity.*USB-C Hub/}).fill('5');
-  await expect(panel.getByRole('status')).toHaveText('$273.00');
-  await panel.getByRole('button',{name:/Sort by name/}).click();
-  await expect(panel.getByRole('columnheader',{name:/Sort by name/})).toHaveAttribute('aria-sort','ascending');
-  await panel.getByRole('textbox',{name:'Filter items'}).fill('KB-306');
-  await expect(panel.getByRole('row')).toHaveCount(2);
-  await panel.getByRole('textbox',{name:'Filter items'}).fill('####');
-  await expect(panel.getByRole('cell',{name:'No matching items'})).toBeVisible();
+  const lab=page.getByRole('region',{name:'See what I can build'});
+  const panel=lab.getByRole('tabpanel');
+  const tab=(name:string)=>lab.getByRole('tab',{name});
+  await expect(lab.getByRole('tab')).toHaveCount(6);
+  await expect(tab('UI Transformation')).toHaveAttribute('aria-selected','true');
+  await expect(panel.locator('img').first()).toHaveJSProperty('complete',true);
+  const height=(await panel.boundingBox())!.height;
+  const wipe=panel.getByRole('slider',{name:'Before and after divider'});
+  await wipe.fill('40');
+  await expect(wipe).toHaveValue('40');
+  await panel.getByRole('button',{name:'After',exact:true}).click();
+  await expect(wipe).toHaveValue('100');
+  await tab('UI Transformation').focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(tab('Responsive Lab')).toBeFocused();
+  await expect(panel.locator('output')).toHaveText(/\d+ px/);
+  await panel.getByRole('button',{name:'Tablet'}).click();
+  await expect(panel.getByText('563 px')).toBeVisible();
+  await panel.getByRole('button',{name:'Mobile'}).click();
+  await panel.getByRole('button',{name:'Site navigation'}).click();
+  await panel.getByRole('navigation').getByRole('button',{name:'Still water'}).click();
+  await expect(panel.getByRole('navigation')).toBeHidden();
+  await panel.getByRole('button',{name:'Viewport width'}).press('ArrowRight');
+  await expect(panel.locator('output')).toHaveText('320 px');
 
-  const tableTab=showcase.getByRole('tab',{name:'Editable table'});
-  await tableTab.focus();
-  await tableTab.press('ArrowDown');
-  await expect(showcase.getByRole('tab',{name:'Approval workflow'})).toBeFocused();
-  await panel.getByRole('button',{name:'Send for review'}).click();
-  await expect(panel.getByRole('status')).toHaveText('Review');
-  await panel.getByRole('button',{name:'Request changes'}).click();
-  await expect(panel.getByRole('status')).toHaveText('Changes requested');
-  await panel.getByRole('button',{name:'Send again'}).click();
-  await panel.getByRole('button',{name:'Approve order'}).click();
-  await expect(panel.getByRole('status')).toHaveText('Approved');
-  await tableTab.click();
-  await expect(panel.getByRole('status')).toHaveText('$273.00');
+  await tab('Live Theme Engine').click();
+  await panel.getByLabel('Preset').selectOption('Emerald Studio');
+  await expect(panel.getByLabel('Appearance')).toHaveValue('light');
+  await panel.getByLabel('Corner radius').fill('24');
+  await expect(panel.getByLabel('Preset')).toHaveValue('');
+  await panel.getByRole('button',{name:'Reset',exact:true}).click();
+  await expect(panel.getByLabel('Preset')).toHaveValue('Luxury Gold');
 
-  await showcase.getByRole('tab',{name:'Responsive layout'}).click();
-  await panel.getByRole('button',{name:'Compact'}).click();
-  await expect(panel.getByRole('slider')).toHaveValue('220');
-  await panel.getByRole('button',{name:'Wide'}).click();
-  await expect(panel.getByRole('slider')).toHaveValue('900');
+  await tab('UI Resilience').click();
+  await panel.getByRole('button',{name:'Server error'}).click();
+  await panel.getByRole('button',{name:'Retry'}).click();
+  await expect(panel.getByRole('status')).toContainText('up to date');
+  await panel.getByRole('button',{name:'Offline'}).click();
+  await expect(panel.getByRole('row')).toHaveCount(4);
+  await panel.getByRole('button',{name:'Reconnect'}).click();
+  await expect(panel.getByRole('status')).toContainText('up to date');
 
-  await showcase.getByRole('tab',{name:'Motion design'}).click();
-  await panel.getByRole('slider',{name:/Damping/}).fill('30');
-  await panel.getByRole('button',{name:'Play motion'}).click();
-  await expect(panel.getByRole('slider',{name:/Damping/})).toHaveValue('30');
+  await tab('Interactive 3D').click();
+  await expect(panel.locator('canvas').or(panel.getByRole('status'))).toBeVisible();
+  if (await panel.locator('canvas').count()) {
+    await panel.getByLabel('Material').selectOption('true');
+    await panel.getByRole('button',{name:'Auto-rotate'}).click();
+    await expect(panel.getByRole('button',{name:'Auto-rotate'})).toHaveAttribute('aria-pressed','true');
+    await panel.getByRole('button',{name:'Reset camera'}).click();
+    await expect(panel.getByRole('button',{name:'Auto-rotate'})).toHaveAttribute('aria-pressed','false');
+  }
 
-  await showcase.getByRole('tab',{name:'3D lighting'}).click();
-  await panel.getByRole('button',{name:'Bright light'}).click();
-  await expect(panel.getByRole('button',{name:'Bright light'})).toHaveAttribute('aria-pressed','true');
+  await tab('Performance Battle').click();
+  await expect(lab.locator('canvas')).toHaveCount(0);
+  expect((await panel.boundingBox())!.height).toBe(height);
+  await panel.getByLabel('Network').selectOption('0');
+  await panel.getByRole('button',{name:'Start speed battle'}).click();
+  await expect(panel.getByRole('table',{name:'Simulation'}).getByRole('row')).toHaveCount(8);
+  await panel.getByText('Measured locally',{exact:true}).click();
+  await panel.getByRole('button',{name:'Measure local processing'}).click();
+  await expect(panel.getByRole('table',{name:'Measured locally'})).toContainText('ms');
+});
+test('the experience lab panel scrolls with the wheel when smooth page scrolling is on',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/en#lab');
+  await expect(page.locator('html')).toHaveClass(/\blenis\b/);
+  await page.getByRole('tab',{name:'Performance Battle'}).click();
+  const panel=page.getByRole('tabpanel');
+  await panel.getByLabel('Network').selectOption('0');
+  await panel.getByRole('button',{name:'Start speed battle'}).click();
+  await expect(panel.getByRole('table',{name:'Simulation'})).toBeAttached();
+
+  await panel.hover({position:{x:30,y:100}});
+  const top=await panel.evaluate(element=>element.scrollTop);
+  await page.mouse.wheel(0,240);
+  await expect.poll(()=>panel.evaluate(element=>element.scrollTop)).toBeGreaterThan(top);
 });
 test('the contact sculpture fills its rail on mobile and desktop',async({page})=>{
   for(const [locale,width] of [['fa',390],['en',1440]] as const) {

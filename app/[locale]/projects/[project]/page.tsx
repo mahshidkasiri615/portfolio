@@ -5,11 +5,13 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {LanguagePicker} from '@/components/language-picker';
+import {PrivacySettings} from '@/components/privacy-settings';
 import {ProjectGallery} from '@/components/projects/project-gallery';
 import {ThemeToggle} from '@/components/theme-toggle';
 import {locales} from '@/i18n/routing';
 import {detailLanguage, getCaseStudy} from '@/lib/project-details';
 import {portfolioProjects, projectPath, projectTitleParts} from '@/lib/projects';
+import {privacyCopy} from '@/lib/privacy-copy';
 import {siteUrl} from '@/lib/site';
 import styles from './project.module.css';
 
@@ -90,12 +92,13 @@ export default async function ProjectPage({params}: Props) {
     <>
       <a className="skip-link" href="#case-main">{t('skip')}</a>
       <header className={styles.top}>
-        <div className={`wrap ${styles.topInner}`}>
+        <div className={`wrap ${styles.topInner}`} data-privacy-control>
           <Link className={styles.back} href={`/${locale}#work`}>
             <ArrowLeft className="directional" size={17} aria-hidden="true"/>
             {workTitle}
           </Link>
-          <div className="nav-preferences">
+          <PrivacySettings copy={privacyCopy[locale]}/>
+          <div className={`nav-preferences ${styles.controls}`}>
             <LanguagePicker locale={locale} label={t('language')}/>
             <ThemeToggle label={t('darkTheme')}/>
           </div>

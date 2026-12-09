@@ -8,10 +8,20 @@
 }
 .topInner {
   min-block-size: 4.25rem;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(4.5rem,1fr) minmax(0,max-content) minmax(4.5rem,1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: .55rem;
+}
+.topInner > .back {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.topInner > .back svg {
+  flex-shrink: 0;
+}
+.controls {
+  justify-self: end;
 }
 .back,.jump {
   display: inline-flex;

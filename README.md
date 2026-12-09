@@ -11,6 +11,12 @@ Open http://localhost:3000. The first visit uses the browser's language preferen
 
 `npm run build` creates the production build. `npm run start` serves it.
 
+## Microsoft Clarity
+
+The shared locale layout loads Clarity project `zqkd2zlkuo` once per browser document, after page load and only when a visitor allows analytics in the top bar's **Privacy settings**. Visitors can change the stored choice from any page. Clarity receives consent through Consent V2, with advertising storage denied.
+
+In the Clarity dashboard, go to **Settings → Setup** and turn off default cookie placement to enable Consent Mode. Confirm this setting before publishing. See [Microsoft's Consent Mode setup guide](https://learn.microsoft.com/en-us/clarity/setup-and-installation/consent-mode).
+
 ## Docker and a public domain
 
 For a local preview, start Docker Desktop or Docker Engine and run:

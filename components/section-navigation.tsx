@@ -1,10 +1,10 @@
 'use client';
 
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useRef, useState, type ReactNode} from 'react';
 
-type Props = {label:string; links:{id:string; label:string}[]; className?:string; onNavigate?:()=>void};
+type Props = {label:string; links:{id:string; label:string}[]; className?:string; onNavigate?:()=>void; children?:ReactNode};
 
-export function SectionNavigation({label,links,className,onNavigate}:Props) {
+export function SectionNavigation({label,links,className,onNavigate,children}:Props) {
   const nav = useRef<HTMLElement>(null);
   const [active,setActive] = useState<string>();
 
@@ -38,5 +38,6 @@ export function SectionNavigation({label,links,className,onNavigate}:Props) {
 
   return <nav ref={nav} className={className ? `section-nav ${className}` : 'section-nav'} aria-label={label}>
     {links.map(link => <a key={link.id} href={`#${link.id}`} aria-current={active === link.id ? 'location' : undefined} onClick={onNavigate}>{link.label}</a>)}
+    {children}
   </nav>;
 }

@@ -79,7 +79,7 @@ export function ContactForm({
   const pending = status === 'sending';
 
   return (
-    <form className="contact-form" aria-labelledby="contact-form-title" onSubmit={submit}
+    <form className="contact-form" aria-labelledby="contact-form-title" data-clarity-mask="true" onSubmit={submit}
       onChange={() => {if (!submitting.current) setStatus('idle');}}>
       <h3 id="contact-form-title">{labels.write}</h3>
       <fieldset disabled={pending}>
@@ -114,9 +114,9 @@ export function ContactForm({
         {status === 'invalid' && <p data-result="error">{labels.invalid}</p>}
         {status === 'failed' && <>
           <p data-result="error">{labels.failed}</p>
-          <a href={draftLink} target="_blank" rel="noreferrer">
+          <button type="button" onClick={() => window.open(draftLink, '_blank', 'noopener,noreferrer')}>
             {labels.continueTelegram}<ArrowUpRight size={15} className="directional" aria-hidden="true"/>
-          </a>
+          </button>
         </>}
       </div>
     </form>

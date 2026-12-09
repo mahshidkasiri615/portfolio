@@ -6,6 +6,7 @@ import {isRTL, locales, type Locale} from '@/i18n/routing';
 import {languages, siteUrl} from '@/lib/site';
 import {fontLinks, fontStyle} from '@/lib/fonts';
 import {themeBootstrap} from '@/lib/theme';
+import {MicrosoftClarity} from '@/components/microsoft-clarity';
 import '../globals.css';
 
 type Props = {params:Promise<{locale:string}>};
@@ -29,6 +30,6 @@ export default async function Layout({children,params}:Props & {children:React.R
   setRequestLocale(locale);
   return <html suppressHydrationWarning lang={locale} dir={isRTL(locale) ? 'rtl':'ltr'} style={fontStyle(locale as Locale)}>
     <head><script dangerouslySetInnerHTML={{__html:themeBootstrap}}/>{fontLinks(locale).map(href => <link key={href} rel="stylesheet" href={href}/>)}</head>
-    <body>{children}</body>
+    <body>{children}<MicrosoftClarity/></body>
   </html>;
 }

@@ -6,6 +6,7 @@ import {isRTL, locales, type Locale} from '@/i18n/routing';
 import {languages} from '@/lib/site';
 import {LanguagePicker} from '@/components/language-picker';
 import {MobileNav} from '@/components/mobile-nav';
+import {PrivacySettings} from '@/components/privacy-settings';
 import {SectionNavigation} from '@/components/section-navigation';
 import {ThemeToggle} from '@/components/theme-toggle';
 import {ScrollEffects} from '@/components/scroll-effects';
@@ -17,6 +18,7 @@ import {SelectedProjectsSection} from '@/components/projects/selected-projects';
 import {SkillShowcase} from '@/components/skill-showcase';
 import {formatMonthYear, formatYear} from '@/lib/dates';
 import {portfolioProjects} from '@/lib/projects';
+import {privacyCopy} from '@/lib/privacy-copy';
 
 const career = [
   {key:'lyndom', start:'2025-09'},
@@ -35,9 +37,12 @@ export default async function Portfolio({params}:{params:Promise<{locale:string}
   if(!hasLocale(locales,locale)) notFound();
   setRequestLocale(locale);
   const t=await getTranslations();
-  const message=(key:string)=>t(key);
-  const pick=(keys:string[])=>Object.fromEntries(keys.map(key=>[key,message(key)]));
-  const demoLabels=pick('filter sort item empty reset compact wide stage1 stage2 approved'.split(' '));
+  const sectionLinks=[
+    {id:'work', label:t('work')},
+    {id:'experience', label:t('experience')},
+    {id:'skills', label:t('portfolio.skills')},
+    {id:'lab', label:t('lab')},
+  ];
   const projectTitles=Object.fromEntries(
     portfolioProjects.map((project)=>[project.titleKey,t(`projects.items.${project.titleKey}`)]),
   );
@@ -54,28 +59,18 @@ export default async function Portfolio({params}:{params:Promise<{locale:string}
           <span className="monogram" dir="ltr" aria-hidden="true">MK</span>
           <span className="nav-brand-name">{t('name')}</span>
         </a>
-        <div className="nav-desktop">
-          <SectionNavigation label={t('home')} links={[
-            {id:'work', label:t('work')},
-            {id:'experience', label:t('experience')},
-            {id:'skills', label:t('portfolio.skills')},
-            {id:'lab', label:t('lab')},
-          ]}/>
-          <div className="nav-controls">
-            <div className="nav-preferences"><LanguagePicker locale={locale as Locale} label={t('language')}/><ThemeToggle label={t('darkTheme')}/></div>
-            <a href="#contact" className="nav-contact"><span>{t('contact')}</span><ArrowUpRight className="directional" size={16} aria-hidden="true"/></a>
-          </div>
+        <SectionNavigation label={t('home')} links={sectionLinks}>
+          <PrivacySettings copy={privacyCopy[locale]}/>
+        </SectionNavigation>
+        <div className="nav-controls">
+          <div className="nav-preferences"><LanguagePicker locale={locale as Locale} label={t('language')}/><ThemeToggle label={t('darkTheme')}/></div>
+          <a href="#contact" className="nav-contact"><span>{t('contact')}</span><ArrowUpRight className="directional" size={16} aria-hidden="true"/></a>
+          <MobileNav
+            locale={locale as Locale}
+            labels={{menu:t('menu'), closeMenu:t('closeMenu'), home:t('home'), language:t('language'), darkTheme:t('darkTheme'), contact:t('contact')}}
+            links={sectionLinks}
+          />
         </div>
-        <MobileNav
-          locale={locale as Locale}
-          labels={{menu:t('menu'), closeMenu:t('closeMenu'), home:t('home'), language:t('language'), darkTheme:t('darkTheme'), contact:t('contact')}}
-          links={[
-            {id:'work', label:t('work')},
-            {id:'experience', label:t('experience')},
-            {id:'skills', label:t('portfolio.skills')},
-            {id:'lab', label:t('lab')},
-          ]}
-        />
       </div>
     </header>
     <main id="main">
@@ -145,7 +140,7 @@ export default async function Portfolio({params}:{params:Promise<{locale:string}
       <section id="lab" className="wrap section-block section-rule" aria-labelledby="lab-title">
         <span id="playground" className="demo-anchor" aria-hidden="true"/>
         <SectionHeading id="lab-title" title={t('labTitle')}/>
-        <SkillShowcase locale={locale} rtl={isRTL(locale)} labels={{...demoLabels,...t.raw('showcase')}}/>
+        <SkillShowcase locale={locale}/>
       </section>
       <ContactSection/>
     </main>
