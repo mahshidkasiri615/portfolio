@@ -17,7 +17,7 @@ const channels = [
 export async function ContactSection() {
   const t = await getTranslations();
   const copy = await getTranslations('contactForm');
-  const emailEnabled = Boolean(
+  const emailEnabled = process.env.PORTFOLIO_EMAIL_FORM === 'true' || Boolean(
     process.env.RESEND_API_KEY?.trim() && process.env.CONTACT_FROM_EMAIL?.trim(),
   );
   const links = channels.flatMap(({key, brand, Icon}) => {

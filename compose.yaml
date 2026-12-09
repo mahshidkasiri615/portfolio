@@ -1,0 +1,37 @@
+services:
+  portfolio:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: "https://${SITE_DOMAIN:?Set SITE_DOMAIN in .env}"
+        PORTFOLIO_EMAIL: "${PORTFOLIO_EMAIL:-}"
+        PORTFOLIO_LINKEDIN: "${PORTFOLIO_LINKEDIN:-}"
+        PORTFOLIO_GITHUB: "${PORTFOLIO_GITHUB:-}"
+        PORTFOLIO_RESUME: "${PORTFOLIO_RESUME:-}"
+        PORTFOLIO_EMAIL_FORM: "${RESEND_API_KEY:+${CONTACT_FROM_EMAIL:+true}}"
+    environment:
+      PORTFOLIO_EMAIL: "${PORTFOLIO_EMAIL:-}"
+      PORTFOLIO_LINKEDIN: "${PORTFOLIO_LINKEDIN:-}"
+      PORTFOLIO_GITHUB: "${PORTFOLIO_GITHUB:-}"
+      PORTFOLIO_RESUME: "${PORTFOLIO_RESUME:-}"
+      RESEND_API_KEY: "${RESEND_API_KEY:-}"
+      CONTACT_FROM_EMAIL: "${CONTACT_FROM_EMAIL:-}"
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    depends_on:
+      - portfolio
+    environment:
+      SITE_DOMAIN: "${SITE_DOMAIN:?Set SITE_DOMAIN in .env}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

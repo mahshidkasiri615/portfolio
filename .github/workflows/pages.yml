@@ -1,0 +1,45 @@
+name: Publish portfolio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Build the portfolio
+        id: build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://mahshidkasiri.ir
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npm run build:pages
+          output=(.next-pages/site-*)
+          test -f "${output[0]}/index.html"
+          echo "path=${output[0]}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ steps.build.outputs.path }}
+      - uses: actions/deploy-pages@v4
+        id: deploy

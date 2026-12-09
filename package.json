@@ -10,6 +10,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/fonts.mjs",
     "build": "next build",
+    "build:pages": "node scripts/build-pages.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "check:locales": "node scripts/check-locales.mjs",

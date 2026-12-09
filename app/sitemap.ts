@@ -2,6 +2,9 @@ import type {MetadataRoute} from 'next';
 import {locales} from '@/i18n/routing';
 import {languages, siteUrl} from '@/lib/site';
 import {portfolioProjects, projectPath} from '@/lib/projects';
+
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const projects = portfolioProjects.flatMap(({id}) => {
     const translations = Object.fromEntries(
