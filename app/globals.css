@@ -295,7 +295,7 @@ section[id], footer[id], #main { scroll-margin-block-start: var(--nav-offset); }
     inset-inline-start: 0;
     display: flex;
     flex-direction: column;
-    gap: 1.35rem;
+    gap: 1rem;
     width: min(20.5rem, 92vw);
     padding:
       max(1rem, env(safe-area-inset-top))
@@ -320,17 +320,8 @@ section[id], footer[id], #main { scroll-margin-block-start: var(--nav-offset); }
     align-items: center;
     justify-content: space-between;
     gap: .85rem;
-    padding-block-end: .15rem;
-  }
-  .nav-drawer-brand {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-    min-width: 0;
-  }
-  .nav-drawer-brand .monogram {
-    inline-size: 42px;
-    min-block-size: 42px;
+    padding-block-end: .75rem;
+    border-block-end: 1px solid var(--line);
     font-size: 1.05rem;
   }
   .nav-drawer-title {
@@ -342,24 +333,19 @@ section[id], footer[id], #main { scroll-margin-block-start: var(--nav-offset); }
     letter-spacing: 0;
     text-transform: none;
   }
-  .nav-drawer-subtitle {
-    margin: .18rem 0 0;
-    font-size: .74rem;
-    color: var(--muted);
-  }
   .nav-drawer-close {
     display: grid;
     place-items: center;
-    flex: 0 0 auto;
-    inline-size: 42px;
-    min-block-size: 42px;
-    border-radius: .72rem;
-    color: var(--ink);
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0;
+    margin-inline-end: -.35rem;
+    border-radius: .5rem;
+    color: var(--muted);
     background: transparent;
-    border: 1px solid var(--line);
-    transition: background .2s, border-color .2s;
+    transition: background .2s, color .2s;
   }
-  .nav-drawer-close:hover { background: var(--nav-chip); border-color: var(--accent); }
+  .nav-drawer-close:hover { background: var(--nav-chip); color: var(--ink); }
   .nav-drawer-links {
     display: grid;
     grid-template-columns: 1fr;
@@ -372,10 +358,10 @@ section[id], footer[id], #main { scroll-margin-block-start: var(--nav-offset); }
   .nav-drawer-links a {
     place-items: center start;
     justify-content: start;
-    min-block-size: 50px;
-    padding: .7rem .95rem;
-    border-radius: .85rem;
-    font-size: 1.02rem;
+    min-block-size: 46px;
+    padding: .55rem .65rem;
+    border-radius: .55rem;
+    font-size: .96rem;
     font-weight: 700;
     text-align: start;
     color: var(--ink);
@@ -388,71 +374,50 @@ section[id], footer[id], #main { scroll-margin-block-start: var(--nav-offset); }
   }
   .nav-drawer-footer {
     display: grid;
-    gap: .85rem;
+    gap: 1rem;
     margin-block-start: auto;
-    padding: 1rem;
-    border: 1px solid var(--line);
-    border-radius: 1.05rem;
-    background: var(--theme-light, #F4F2F7) var(--theme-dark, #1C1522);
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--line);
   }
-  .nav-drawer-setting {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .75rem;
-  }
-  .nav-drawer-setting-stack {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .nav-drawer-setting-label {
-    font-size: .76rem;
-    font-weight: 750;
-    color: var(--muted);
-  }
-  .nav-drawer-footer .theme-toggle {
-    inline-size: 42px;
-    min-block-size: 42px;
-    border: 1px solid var(--line);
-    border-radius: .72rem;
-    background: var(--panel);
-    color: var(--ink);
-  }
-  .nav-drawer .language-panel { width: 100%; }
-  .nav-drawer .language-toggle {
-    inline-size: 42px;
-    border-radius: .72rem;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    color: var(--ink);
-  }
-  .nav-drawer .locale-options-panel {
-    position: static;
-    inset: auto;
+  .nav-drawer-preferences {
+    --drawer-control-size: 44px;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: .15rem;
-    inline-size: 100%;
-    max-block-size: min(14rem, 38dvh);
-    margin-block-start: .55rem;
-    padding: .25rem;
-    overflow: auto;
-    overscroll-behavior: contain;
-    border: 1px solid var(--line);
-    border-radius: .85rem;
-    background: var(--panel);
-    box-shadow: none;
+    grid-template-columns: minmax(0, 1fr) var(--drawer-control-size);
+    align-items: end;
+    gap: .6rem;
   }
-  .nav-drawer .locale-options-panel a {
-    min-block-size: 42px;
-    border-radius: .65rem;
+  .nav-drawer-language {
+    display: grid;
+    gap: .35rem;
+    min-inline-size: 0;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 650;
+  }
+  .nav-drawer-language select, .nav-drawer-preferences .theme-toggle {
+    block-size: var(--drawer-control-size);
+    border: 1px solid var(--line);
+    border-radius: .62rem;
+    background: var(--nav-chip);
     color: var(--ink);
+  }
+  .nav-drawer-language select {
+    inline-size: 100%;
+    padding-inline: .7rem;
+    font-size: 1rem;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  .nav-drawer-preferences .theme-toggle { inline-size: var(--drawer-control-size); }
+  .nav-drawer-preferences .theme-toggle:hover { background: var(--nav-hover); }
+  .nav-drawer-contact-row {
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--line);
   }
   .nav-drawer-contact {
     justify-content: center;
     min-block-size: 48px;
     width: 100%;
-    margin-block-start: .15rem;
   }
 }
 @media (min-width: 791px) {

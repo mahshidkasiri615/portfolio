@@ -7,7 +7,7 @@ import {usePathname, useRouter} from 'next/navigation';
 import {isRTL, languageNames, locales, type Locale} from '@/i18n/routing';
 import {saveLocaleScroll} from '@/lib/locale-scroll';
 
-type Props = {locale: Locale; label: string; variant?: 'menu' | 'panel'};
+type Props = {locale: Locale; label: string};
 
 function switchLocale(next: Locale, pathname: string, router: ReturnType<typeof useRouter>) {
   document.cookie =
@@ -20,7 +20,28 @@ function switchLocale(next: Locale, pathname: string, router: ReturnType<typeof 
   router.replace(localized, {scroll: false});
 }
 
-export function LanguagePicker({locale, label, variant = 'menu'}: Props) {
+export function LanguageSelect({locale, label, onNavigate}: Props & {onNavigate: () => void}) {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  return (
+    <label className="nav-drawer-language">
+      <span>{label}</span>
+      <select value={locale} onChange={(event) => {
+        const next = locales.find(option => option === event.currentTarget.value);
+        if (!next || next === locale) return;
+        switchLocale(next, pathname, router);
+        onNavigate();
+      }}>
+        {locales.map(option => <option key={option} value={option} lang={option}>
+          {languageNames[option]}
+        </option>)}
+      </select>
+    </label>
+  );
+}
+
+export function LanguagePicker({locale, label}: Props) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const container = useRef<HTMLDivElement>(null);
@@ -28,10 +49,8 @@ export function LanguagePicker({locale, label, variant = 'menu'}: Props) {
   const router = useRouter();
   const reduced = useReducedMotion();
   const localized = (next: Locale) => pathname.replace(/^\/[^/]+/, '/' + next);
-  const panel = variant === 'panel';
-
   useEffect(() => {
-    if (!open || panel) return;
+    if (!open) return;
     function onPointer(event: PointerEvent) {
       if (!container.current?.contains(event.target as Node)) setOpen(false);
     }
@@ -47,14 +66,13 @@ export function LanguagePicker({locale, label, variant = 'menu'}: Props) {
       document.removeEventListener('pointerdown', onPointer);
       document.removeEventListener('keydown', onEscape);
     };
-  }, [open, panel]);
+  }, [open]);
 
   return (
     <div
-      className={panel ? 'language language-panel' : 'language'}
+      className="language"
       ref={container}
       onBlur={(event) => {
-        if (panel) return;
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
     >
@@ -64,7 +82,7 @@ export function LanguagePicker({locale, label, variant = 'menu'}: Props) {
         type="button"
         aria-label={label + ' · ' + languageNames[locale]}
         aria-expanded={open}
-        aria-controls={panel ? 'drawer-locale-options' : 'locale-options'}
+        aria-controls="locale-options"
         onClick={() => setOpen(!open)}
       >
         <Globe2
@@ -77,15 +95,11 @@ export function LanguagePicker({locale, label, variant = 'menu'}: Props) {
       <AnimatePresence>
         {open && (
           <motion.ul
-            id={panel ? 'drawer-locale-options' : 'locale-options'}
-            className={panel ? 'locale-options locale-options-panel' : 'locale-options'}
+            id="locale-options"
+            className="locale-options"
             aria-label={label}
             data-lenis-prevent
-            initial={
-              panel
-                ? {opacity: reduced ? 1 : 0}
-                : {opacity: reduced ? 1 : 0, y: reduced ? 0 : -5}
-            }
+            initial={{opacity: reduced ? 1 : 0, y: reduced ? 0 : -5}}
             animate={{opacity: 1, y: 0}}
             exit={{opacity: 0}}
             transition={{duration: reduced ? 0 : 0.16}}
