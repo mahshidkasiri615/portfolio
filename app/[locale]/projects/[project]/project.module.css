@@ -68,6 +68,14 @@
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+.title .subtitle {
+  display: block;
+  max-inline-size: 38ch;
+  margin-block-start: .6rem;
+  color: var(--muted);
+  font: 550 clamp(.93rem, 1.65vw, 1.25rem)/1.55 var(--sans);
+  letter-spacing: normal;
+}
 :global(:lang(fa)) .page .title,
 :global(:lang(ar)) .page .title {
   font-size: clamp(1.8rem, 3.6vw, 3rem);

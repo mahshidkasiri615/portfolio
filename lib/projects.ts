@@ -109,3 +109,5 @@ export const portfolioProjects: readonly PortfolioProject[] = [
   },
 ] as const;
 export const projectPath = (locale: Locale, id: ProjectId) => `/${locale}/projects/${id}`;
+
+export const projectTitleParts = (title: string) => title.split(' | ', 2);

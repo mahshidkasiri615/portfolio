@@ -24,8 +24,8 @@ const career = [
 ] as const;
 
 const skillGroups = [
-  {key:'core', icon:Braces, tools:['HTML5','CSS3','JavaScript','TypeScript','Java SE 8']},
   {key:'frameworks', icon:Layers3, tools:['React','Next.js','Angular','Tailwind CSS','Bootstrap','MUI']},
+  {key:'core', icon:Braces, tools:['HTML5','CSS3','JavaScript','TypeScript','Java SE 8']},
   {key:'practice', icon:Wrench, tools:['React Hook Form','Formik','Zod','REST API','Git','Regex','Figma','HyperFormula','Web Workers']},
   {key:'team', icon:UsersRound},
 ] as const;
@@ -130,12 +130,15 @@ export default async function Portfolio({params}:{params:Promise<{locale:string}
       </section>
       <section id="skills" aria-labelledby="skills-title" className="wrap section-block section-rule">
         <SectionHeading id="skills-title" title={t('portfolio.skills')}/>
-        <div className="skill-grid">
-          {skillGroups.map(({key,icon:Icon,...group})=><article className="skill-card" key={key} data-reveal>
-            <Icon size={22} strokeWidth={1.5} aria-hidden="true"/>
-            <h3>{t(`portfolio.skillGroups.${key}.title`)}</h3>
+        <div className="skill-composition" data-reveal>
+          {skillGroups.map(({key,icon:Icon,...group})=><article className="skill-panel" data-group={key} key={key}>
+            <h3 className="skill-category">
+              <span className="skill-category-icon"><Icon size={19} strokeWidth={1.5} aria-hidden="true"/></span>
+              {t(`portfolio.skillGroups.${key}.title`)}
+            </h3>
             <p>{t(`portfolio.skillGroups.${key}.description`)}</p>
-            {'tools' in group && <ul className="skill-tools">{group.tools.map(tool=><li key={tool}><bdi>{tool}</bdi></li>)}</ul>}
+            {key==='frameworks' && <div className="skill-interface-art" aria-hidden="true"><i/><i/><i/></div>}
+            {'tools' in group && <ul className="skill-tools" role="list">{group.tools.map(tool=><li key={tool}><bdi>{tool}</bdi></li>)}</ul>}
           </article>)}
         </div>
       </section>

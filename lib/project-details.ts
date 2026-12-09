@@ -20,6 +20,7 @@ type ExtraSections = {
 
 type CaseEntry = ExtraSections & {
   summary: string;
+  panels?: DetailItem[];
   tools: string[];
   work: DetailItem[];
   challenges: DetailItem[];
@@ -29,6 +30,11 @@ const studies = {
   "en": {
     "lyndom": {
       "summary": "I develop and maintain frontend workflows across the store, management and client panels, with a focus on work that spans several ERP departments.",
+      "panels": [
+        ["Store", "Purchasing, sales, inventory, and related operations."],
+        ["Management", "Centralized management of stores."],
+        ["Client", "Dedicated customer portal."]
+      ],
       "tools": [
         "React",
         "TypeScript",
@@ -277,6 +283,11 @@ const studies = {
   "fa": {
     "lyndom": {
       "summary": "فرانت پنل‌های استور، مدیریت و کلاینت را توسعه می‌دهم و روی گردش‌کارهایی کار می‌کنم که بین دپارتمان‌های مختلف ERP مشترک‌اند.",
+      "panels": [
+        ["استور (Store)", "پنل خرید، فروش و مدیریت انبار."],
+        ["منیجمنت (Management)", "پنل مدیریت استورها."],
+        ["کلاینت (Client)", "پنل اختصاصی مشتریان."]
+      ],
       "tools": [
         "React",
         "TypeScript",

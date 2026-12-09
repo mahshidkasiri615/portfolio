@@ -218,16 +218,16 @@
   "aboutP3": "Lo que más me gusta de mi camino profesional es la <em>combinación de pensamiento de producto, creatividad en el diseño e ingeniería de software</em>. Esa mezcla me permite participar desde que nace una idea hasta que se convierte en un producto real. Disfruto aprender, escuchar otras miradas y descubrir caminos nuevos, y valoro construir con otras personas cosas hechas con cuidado y atención, cuyo uso resulte agradable para los demás.",
   "projects": {
     "items": {
-      "lyndom": "Lyndom — Tienda, Gestión y Cliente",
-      "phocus": "Phocus ERP",
-      "productMatrix": "Matriz de productos",
-      "websiteBuilder": "Constructor de sitios",
-      "govPortal": "Portal de ciencia y tecnología",
-      "affiliate": "Plataforma de marketing de afiliados",
-      "osLab": "Laboratorio de sistemas operativos",
-      "mailService": "Servicio de correo",
-      "signalKala": "Signal Kala",
-      "beautyShop": "E-commerce de belleza"
+      "lyndom": "Lyndom | Sistema ERP con portales de tienda, gestión y clientes",
+      "phocus": "Phocus | Sistema de planificación de recursos empresariales",
+      "productMatrix": "Matrix | Hoja de cálculo para gestionar y calcular datos de productos",
+      "websiteBuilder": "Creador de tiendas en línea | Diseño y gestión del contenido de la tienda",
+      "govPortal": "Vicepresidencia de Ciencia y Tecnología | Portal de información pública",
+      "affiliate": "Plataforma de marketing de afiliación | Alianzas para la venta de productos",
+      "osLab": "Laboratorio de sistemas operativos | Recepción de dispositivos, seguimiento de resultados y gestión de personal",
+      "mailService": "Lyndom Mail | Gestión de bandejas de entrada y cuentas de correo de la tienda",
+      "signalKala": "Signal Kala | Búsqueda de piezas e integración con ventas en línea",
+      "beautyShop": "Tienda de cosmética en línea | Interfaz de compra para clientes"
     }
   }
 }

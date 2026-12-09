@@ -32,8 +32,9 @@ test('locale switch keeps the section and persists',async({page,context})=>{
 });
 test('the project gallery opens the selected case study',async({page})=>{
   await page.goto('/en');
-  await page.getByRole('link',{name:/Lyndom.*Store, Management/}).click();
+  await page.getByRole('link',{name:'Lyndom | ERP System with Store, Management, and Client Portals'}).click();
   await expect(page).toHaveURL(/\/en\/projects\/lyndom$/);
+  await expect(page.locator('#panels h3')).toHaveText(['Store','Management','Client']);
 });
 test('interactive demos calculate totals and let visitors try the workflow and visual controls',async({page})=>{
   await page.goto('/en#lab');

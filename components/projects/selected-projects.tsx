@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {useRef, useState} from 'react';
 import type {Locale} from '@/i18n/routing';
-import {portfolioProjects, projectPath, type PortfolioProject} from '@/lib/projects';
+import {portfolioProjects, projectPath, projectTitleParts, type PortfolioProject} from '@/lib/projects';
 
 const count = portfolioProjects.length;
 const wrapIndex = (index: number) => (index + count) % count;
@@ -102,6 +102,8 @@ export function SelectedProjectsSection({
         <AnimatePresence initial={false} mode="popLayout">
           {visibleIndices.map((index) => {
             const project = portfolioProjects[index];
+            const fullTitle = titles[project.titleKey];
+            const [name, description] = projectTitleParts(fullTitle);
             const isActive = index === activeIndex;
             return (
               <motion.div
@@ -121,15 +123,16 @@ export function SelectedProjectsSection({
                   <figure className="work-gallery-active">
                     <ProjectFrame image={project.image} />
                     <figcaption className="work-gallery-name">
-                      <Link className="work-gallery-detail" href={projectPath(locale, project.id)} prefetch={false}>
-                        {titles[project.titleKey]}<ArrowUpRight className="directional" size={16} aria-hidden="true"/>
+                      <Link className="work-gallery-detail" href={projectPath(locale, project.id)} prefetch={false} aria-label={fullTitle}>
+                        <span className="work-gallery-detail-name">{name}<ArrowUpRight className="directional" size={16} aria-hidden="true"/></span>
+                        {description && <span className="work-gallery-detail-description">{description}</span>}
                       </Link>
                     </figcaption>
                   </figure>
                 ) : (
-                  <button type="button" className="work-gallery-preview" onClick={() => goTo(index)}>
+                  <button type="button" className="work-gallery-preview" aria-label={fullTitle} onClick={() => goTo(index)}>
                     <ProjectFrame image={project.image} />
-                    <span className="work-gallery-preview-name">{titles[project.titleKey]}</span>
+                    <span className="work-gallery-preview-name">{name}</span>
                   </button>
                 )}
               </motion.div>

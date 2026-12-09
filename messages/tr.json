@@ -218,16 +218,16 @@
   "aboutP3": "Kariyerimde en sevdiğim şey, <em>ürün düşüncesi, tasarım yaratıcılığı ve yazılım mühendisliğinin birleşimi</em>. Bu birleşim, bir fikrin doğuşundan gerçek bir ürüne dönüşmesine kadar yapım sürecinde yer almama izin veriyor. Öğrenmekten, farklı bakışları dinlemekten ve yeni yollar keşfetmekten keyif alıyorum; başkalarıyla birlikte, düşünülerek ve özenle şekillenen, kullanımı keyifli şeyler yapmak benim için değerli.",
   "projects": {
     "items": {
-      "lyndom": "Lyndom — Mağaza, Yönetim ve İstemci",
-      "phocus": "Phocus ERP",
-      "productMatrix": "Ürün Matrisi",
-      "websiteBuilder": "Site Oluşturucu",
-      "govPortal": "Bilim ve Teknoloji Portalı",
-      "affiliate": "Satış Ortaklığı Platformu",
-      "osLab": "İşletim Sistemleri Laboratuvarı",
-      "mailService": "E-posta Servisi",
-      "signalKala": "Signal Kala",
-      "beautyShop": "Güzellik E-ticaret"
+      "lyndom": "Lyndom | Mağaza, yönetim ve müşteri portalları olan ERP sistemi",
+      "phocus": "Phocus | Kurumsal kaynak planlama sistemi",
+      "productMatrix": "Matrix | Ürün verilerini yönetmek ve hesaplamak için elektronik tablo",
+      "websiteBuilder": "E-ticaret Site Oluşturucu | Mağaza tasarımı ve içerik yönetim paneli",
+      "govPortal": "Bilim ve Teknoloji Başkan Yardımcılığı | Kamu bilgilendirme portalı",
+      "affiliate": "Satış Ortaklığı Platformu | Ürün satış ortaklıkları",
+      "osLab": "İşletim Sistemleri Laboratuvarı | Cihaz kabulü, test sonuçlarının takibi ve personel yönetimi",
+      "mailService": "Lyndom Mail | Mağaza gelen kutusu ve e-posta hesaplarının yönetimi",
+      "signalKala": "Signal Kala | Parça arama ve çevrimiçi satış entegrasyonu",
+      "beautyShop": "Çevrimiçi Kozmetik Mağazası | Müşteri alışveriş arayüzü"
     }
   }
 }

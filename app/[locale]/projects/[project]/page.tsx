@@ -9,7 +9,7 @@ import {ProjectGallery} from '@/components/projects/project-gallery';
 import {ThemeToggle} from '@/components/theme-toggle';
 import {locales} from '@/i18n/routing';
 import {detailLanguage, getCaseStudy} from '@/lib/project-details';
-import {portfolioProjects, projectPath} from '@/lib/projects';
+import {portfolioProjects, projectPath, projectTitleParts} from '@/lib/projects';
 import {siteUrl} from '@/lib/site';
 import styles from './project.module.css';
 
@@ -50,7 +50,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 
 const labels = {
   fa: {
-    back: 'همه‌ی پروژه‌ها', summary: 'نقش من',
+    back: 'همه‌ی پروژه‌ها', summary: 'نقش من', panels: 'پنل‌های لیندم',
     work: 'کارهایی که انجام دادم', tools: 'ابزار و روش‌های توسعه', challenges: 'چالش‌ها و راه‌حل‌ها',
     architecture: 'معماری و جریان داده', quality: 'تست و کیفیت', outcomes: 'دستاوردها', learnings: 'آموخته‌ها',
     pending: 'جزئیات این بخش در حال آماده‌سازی‌اند.',
@@ -58,7 +58,7 @@ const labels = {
     language: 'این مطالعه‌ی موردی به انگلیسی نمایش داده می‌شود. نسخه‌ی فارسی',
   },
   en: {
-    back: 'All projects', summary: 'My role',
+    back: 'All projects', summary: 'My role', panels: 'Lyndom Portals',
     work: 'What I worked on', tools: 'Tools and development practices', challenges: 'Challenges and solutions',
     architecture: 'Architecture and data flow', quality: 'Testing and quality', outcomes: 'Outcomes', learnings: 'Lessons learned',
     pending: 'Details for this section are being prepared.',
@@ -69,6 +69,7 @@ const labels = {
 
 export default async function ProjectPage({params}: Props) {
   const {locale, project, index, study, t, title} = await resolveProject(params);
+  const [name, description] = projectTitleParts(title);
   setRequestLocale(locale);
   const language = detailLanguage(locale);
   const copy = labels[language];
@@ -76,6 +77,7 @@ export default async function ProjectPage({params}: Props) {
   const next = portfolioProjects[(index + 1) % portfolioProjects.length];
   const shots = study.gallery ?? (project.image ? [{...project.image, title}] : []);
   const sections = [
+    ...(study.panels ? [{id: 'panels', label: copy.panels, Icon: Layers3, entries: study.panels}] : []),
     {id: 'implementation', label: copy.work, Icon: Layers3, entries: study.work},
     {id: 'architecture', label: copy.architecture, Icon: Network, entries: study.architecture ?? []},
     {id: 'challenges', label: copy.challenges, Icon: Wrench, entries: study.challenges},
@@ -105,7 +107,9 @@ export default async function ProjectPage({params}: Props) {
           <div className={styles.hero} data-preview={shots.length > 0}>
             <div className={styles.intro}>
               <span className={styles.category} lang={language}><Braces size={16} aria-hidden="true"/>{project.role === 'debug' ? copy.debugging : copy.frontend}</span>
-              <h1 className={styles.title}>{title}</h1>
+              <h1 className={styles.title} aria-label={title}>
+                {name}{description && <span className={styles.subtitle}>{description}</span>}
+              </h1>
               <div className={styles.role} lang={language} dir={language === 'fa' ? 'rtl' : 'ltr'}>
                 <h2>{copy.summary}</h2>
                 <p>{study.summary}</p>

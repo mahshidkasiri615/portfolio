@@ -218,16 +218,16 @@
   "aboutP3": "What I love most in my career is the <em>blend of product thinking, design creativity, and software engineering</em>. That mix lets me take part in building from the birth of an idea to its becoming a real product. I enjoy learning, hearing different viewpoints, and discovering new paths, and I value making things with others that are shaped with care and thought—and that feel good for people to use.",
   "projects": {
     "items": {
-      "lyndom": "Lyndom — Store, Management & Client",
-      "phocus": "Phocus ERP",
-      "productMatrix": "Product Matrix",
-      "websiteBuilder": "Website Builder",
-      "govPortal": "Government Science & Technology Portal",
-      "affiliate": "Affiliate Marketing Platform",
-      "osLab": "Operating Systems Lab",
-      "mailService": "Mail Service",
-      "signalKala": "Signal Kala",
-      "beautyShop": "Beauty E-commerce"
+      "lyndom": "Lyndom | ERP System with Store, Management, and Client Portals",
+      "phocus": "Phocus | Enterprise Resource Planning System",
+      "productMatrix": "Matrix | Spreadsheet for Managing and Calculating Product Data",
+      "websiteBuilder": "E-commerce Website Builder | Store Design and Content Management Dashboard",
+      "govPortal": "Vice Presidency for Science and Technology | Public Information Portal",
+      "affiliate": "Affiliate Marketing Platform | Product Sales Partnerships",
+      "osLab": "Operating Systems Lab | Device Intake, Test Result Tracking, and Staff Management",
+      "mailService": "Lyndom Mail | Store Inbox and Email Account Management",
+      "signalKala": "Signal Kala | Parts Search and Online Sales Integration",
+      "beautyShop": "Online Beauty Store | Customer Shopping Interface"
     }
   }
 }

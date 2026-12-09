@@ -218,16 +218,16 @@
   "aboutP3": "职业生涯里我很喜欢的，是<em>产品思维、设计创造力与软件工程的结合</em>。这样的组合让我能从想法成形，一路参与到成为真实产品。我享受学习、聆听不同观点、发现新的路径；也珍视与他人一起，做出带着思考与用心的事物，让别人用起来也愉快。",
   "projects": {
     "items": {
-      "lyndom": "Lyndom — 商店、管理与客户端",
-      "phocus": "Phocus ERP",
-      "productMatrix": "商品矩阵",
-      "websiteBuilder": "建站平台",
-      "govPortal": "科技政府门户",
-      "affiliate": "联盟营销平台",
-      "osLab": "操作系统实验室",
-      "mailService": "邮件服务",
-      "signalKala": "Signal Kala",
-      "beautyShop": "美妆电商"
+      "lyndom": "Lyndom | 包含店铺、管理和客户门户的 ERP 系统",
+      "phocus": "Phocus | 企业资源计划系统",
+      "productMatrix": "Matrix | 用于管理和计算商品数据的电子表格",
+      "websiteBuilder": "电商网站构建器 | 店铺设计与内容管理面板",
+      "govPortal": "科学与技术副总统办公室 | 公共信息门户",
+      "affiliate": "联盟营销平台 | 产品销售合作",
+      "osLab": "操作系统实验室 | 设备受理、测试结果跟踪与员工管理",
+      "mailService": "Lyndom Mail | 店铺收件箱与邮箱账号管理",
+      "signalKala": "Signal Kala | 零部件搜索与在线销售集成",
+      "beautyShop": "在线美妆商店 | 顾客购物界面"
     }
   }
 }
