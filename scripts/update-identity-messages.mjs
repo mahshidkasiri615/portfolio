@@ -8,8 +8,6 @@ const identity = {
     role: 'Frontend Engineering · Design · Product Thinking',
     hero1: 'I understand complexity.',
     hero2: 'I build simplicity.',
-    sculptureTitle: 'Simplicity Is No Accident',
-    sculptureCaption: 'Behind every simple experience is a series of thoughtful, carefully considered decisions.',
     heroText: 'I enjoy understanding complex problems, designing solutions, and building experiences so intuitive that users never have to deal with the complexity behind them.',
     workAction: 'View My Work',
     contactAction: "Let's Connect",
@@ -44,8 +42,6 @@ const identity = {
     role: 'مهندسی فرانت‌اند، طراحی و تفکر محصول',
     hero1: 'پیچیدگی را درک می‌کنم،',
     hero2: 'سادگی می‌سازم.',
-    sculptureTitle: 'سادگی اتفاقی نیست',
-    sculptureCaption: 'پشت هر تجربه ساده، مجموعه‌ای از تصمیم‌های پیچیده و حساب‌شده وجود دارد.',
     heroText: 'دوست دارم مسائل پیچیده را بفهمم، برایشان راه‌حل طراحی کنم و آن‌قدر ساده پیاده‌سازی‌شان کنم که کاربر هیچ‌وقت متوجه پیچیدگی پشت آن‌ها نشود.',
     workAction: 'مشاهده پروژه‌ها',
     contactAction: 'در تماس باشیم',
@@ -80,8 +76,6 @@ const identity = {
     role: 'هندسة الواجهات · التصميم · التفكير المنتج',
     hero1: 'أفهم التعقيد،',
     hero2: 'وأبني البساطة.',
-    sculptureTitle: 'البساطة ليست مصادفة',
-    sculptureCaption: 'خلف كل تجربة بسيطة سلسلة من قرارات معقدة ومدروسة.',
     heroText: 'أحب فهم المشكلات المعقدة، وتصميم حلول لها، وبناء تجارب بديهية لدرجة أن المستخدم لا يحتاج أبدًا إلى التعامل مع التعقيد الكامن خلفها.',
     workAction: 'اطلع على أعمالي',
     contactAction: 'لنتواصل',
@@ -116,8 +110,6 @@ const identity = {
     role: 'Frontend Engineering · Design · Product Thinking',
     hero1: 'Ich verstehe Komplexität.',
     hero2: 'Ich baue Einfachheit.',
-    sculptureTitle: 'Einfachheit ist kein Zufall',
-    sculptureCaption: 'Hinter jeder einfachen Erfahrung steht eine Reihe durchdachter, sorgfältig abgewogener Entscheidungen.',
     heroText: 'Ich analysiere gern komplexe Probleme, entwerfe Lösungen und baue Erlebnisse so intuitiv, dass Nutzerinnen und Nutzer die Komplexität dahinter nie spüren müssen.',
     workAction: 'Arbeit ansehen',
     contactAction: 'Lass uns sprechen',
@@ -152,8 +144,6 @@ const identity = {
     role: 'Frontend Engineering · Design · Product Thinking',
     hero1: 'Entiendo la complejidad.',
     hero2: 'Construyo simplicidad.',
-    sculptureTitle: 'La simplicidad no es casualidad',
-    sculptureCaption: 'Detras de cada experiencia simple hay una serie de decisiones complejas y bien pensadas.',
     heroText: 'Me gusta entender problemas complejos, disenar soluciones y construir experiencias tan intuitivas que las personas nunca tengan que lidiar con la complejidad que hay detras.',
     workAction: 'Ver mi trabajo',
     contactAction: 'Hablemos',
@@ -188,8 +178,6 @@ const identity = {
     role: 'Frontend Engineering · Design · Product Thinking',
     hero1: 'Je comprends la complexite.',
     hero2: 'Je construis la simplicite.',
-    sculptureTitle: 'La simplicite nest pas un hasard',
-    sculptureCaption: 'Derriere chaque experience simple se trouve une serie de decisions complexes et reflechies.',
     heroText: 'Jaime comprendre des problemes complexes, concevoir des solutions et construire des experiences si intuitives que les utilisateurs nont jamais a affronter la complexite sous-jacente.',
     workAction: 'Voir mon travail',
     contactAction: 'Restons en contact',
@@ -224,8 +212,6 @@ const identity = {
     role: 'Frontend Engineering · Design · Product Thinking',
     hero1: '複雑さを理解し、',
     hero2: 'シンプルさをつくる。',
-    sculptureTitle: 'シンプルさは偶然ではない',
-    sculptureCaption: 'すべてのシンプルな体験の背後には、熟考された複雑な判断の積み重ねがある。',
     heroText: '複雑な課題を理解し、解決策を設計し、背後の複雑さをユーザーが感じなくていいほど直感的な体験をつくることが好きです。',
     workAction: '作品を見る',
     contactAction: 'つながりましょう',
@@ -260,8 +246,6 @@ const identity = {
     role: 'Frontend Engineering · Design · Product Thinking',
     hero1: 'Я понимаю сложность.',
     hero2: 'Я создаю простоту.',
-    sculptureTitle: 'Простота — не случайность',
-    sculptureCaption: 'За каждым простым опытом стоит ряд сложных и продуманных решений.',
     heroText: 'Мне нравится разбираться в сложных задачах, проектировать решения и создавать опыт настолько интуитивный, что пользователю не приходится сталкиваться со сложностью системы.',
     workAction: 'Смотреть работы',
     contactAction: 'Давайте на связи',
@@ -296,8 +280,6 @@ const identity = {
     role: 'Frontend Engineering · Design · Product Thinking',
     hero1: 'Karmasikligi anlarim.',
     hero2: 'Sadelik insa ederim.',
-    sculptureTitle: 'Sadelik tesaduf degildir',
-    sculptureCaption: 'Her sade deneyimin arkasinda dusunulmus, ozenle verilmis kararlar vardir.',
     heroText: 'Karmasik sorunlari anlamayi, cozum tasarlamayi ve kullanicilarin arkadaki karmasiklikla hic ugrasmak zorunda kalmadigi kadar sezgisel deneyimler uretmeyi seviyorum.',
     workAction: 'Calismalarimi gor',
     contactAction: 'Baglantida kalalim',
@@ -332,8 +314,6 @@ const identity = {
     role: 'Frontend Engineering · Design · Product Thinking',
     hero1: '我理解复杂，',
     hero2: '并构建简单。',
-    sculptureTitle: '简单并非偶然',
-    sculptureCaption: '每一次简单体验的背后，都是一系列经过深思熟虑的复杂决策。',
     heroText: '我喜欢理解复杂问题、设计解决方案，并构建足够直觉的体验，让用户永远不必面对背后的复杂性。',
     workAction: '查看作品',
     contactAction: '保持联系',
@@ -378,7 +358,6 @@ identity.de.understandText = 'Ich tauche in Produktbedarf, Nutzungsverhalten und
 identity.de.simplifyText = 'Ich gestalte Interfaces und Abläufe, die unnötige Reibung entfernen und natürlich wirken.';
 identity.de.skillsText = 'Praktiken, die ich über Engineering, Design und Product Thinking hinweg nutze.';
 
-identity.es.sculptureCaption = 'Detrás de cada experiencia simple hay una serie de decisiones complejas y bien pensadas.';
 identity.es.heroText = 'Me gusta entender problemas complejos, diseñar soluciones y construir experiencias tan intuitivas que las personas nunca tengan que lidiar con la complejidad que hay detrás.';
 identity.es.scroll = 'Más sobre mí';
 identity.es.aboutLabel = 'Sobre mí';
@@ -394,8 +373,6 @@ identity.es.skillsText = 'Prácticas que uso entre ingeniería, diseño y pensam
 
 identity.fr.hero1 = 'Je comprends la complexité.';
 identity.fr.hero2 = 'Je construis la simplicité.';
-identity.fr.sculptureTitle = "La simplicité n'est pas un hasard";
-identity.fr.sculptureCaption = 'Derrière chaque expérience simple se trouve une série de décisions complexes et réfléchies.';
 identity.fr.heroText = "J'aime comprendre des problèmes complexes, concevoir des solutions et construire des expériences si intuitives que les utilisateurs n'ont jamais à affronter la complexité sous-jacente.";
 identity.fr.aboutLabel = 'À propos';
 identity.fr.aboutTitle = 'Je transforme des problèmes produit complexes en expériences claires.';
@@ -417,8 +394,6 @@ identity.fr.skillsText = "Des pratiques que j'utilise à travers l'ingénierie, 
 
 identity.tr.hero1 = 'Karmaşıklığı anlarım.';
 identity.tr.hero2 = 'Sadelik inşa ederim.';
-identity.tr.sculptureTitle = 'Sadelik tesadüf değildir';
-identity.tr.sculptureCaption = 'Her sade deneyimin arkasında düşünülmüş, özenle verilmiş kararlar vardır.';
 identity.tr.heroText = 'Karmaşık sorunları anlamayı, çözüm tasarlamayı ve kullanıcıların arkadaki karmaşıklıkla hiç uğraşmak zorunda kalmadığı kadar sezgisel deneyimler üretmeyi seviyorum.';
 identity.tr.workAction = 'Çalışmalarımı gör';
 identity.tr.contactAction = 'Bağlantıda kalalım';

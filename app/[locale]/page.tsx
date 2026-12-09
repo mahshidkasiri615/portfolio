@@ -1,7 +1,7 @@
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {hasLocale} from 'next-intl';
 import {notFound} from 'next/navigation';
-import {ArrowDown, ArrowDownRight, ArrowUpRight, BookOpen, Braces, Layers3, UsersRound, Wrench} from 'lucide-react';
+import {ArrowDown, ArrowDownRight, ArrowUpRight, BookOpen, Braces, Layers3, RotateCcw, UsersRound, Wrench} from 'lucide-react';
 import {isRTL, locales, type Locale} from '@/i18n/routing';
 import {languages} from '@/lib/site';
 import {LanguagePicker} from '@/components/language-picker';
@@ -90,7 +90,15 @@ export default async function Portfolio({params}:{params:Promise<{locale:string}
         </div>
         <figure className="hero-figure">
           <HeroCables/>
-          <figcaption><strong>{t('sculptureTitle')}</strong> <span>{t('sculptureCaption')}</span></figcaption>
+          <figcaption>
+            <strong>{t('wireSlogan')}</strong>
+            <span>{t('wireDragHint')}</span>
+            <span className="hero-wire-reset">
+              <RotateCcw size={11} aria-hidden="true"/>
+              <span className="hero-wire-reset-mouse">{t('wireMouseResetHint')}</span>
+              <span className="hero-wire-reset-touch">{t('wireTouchResetHint')}</span>
+            </span>
+          </figcaption>
         </figure>
         <a className="scroll-link" href="#about"><ArrowDown size={15}/><span>{t('scroll')}</span></a>
       </section>

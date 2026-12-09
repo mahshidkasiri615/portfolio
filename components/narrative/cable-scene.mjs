@@ -78,9 +78,11 @@ export function createCableScene(renderer,live=false){
     const segments=live?150:230,sides=live?16:28;
     const tube=new T.TubeGeometry(path,segments,radius,sides,false);
     const vertices=tube.attributes.position;
+    const centers=[];
     for(let i=0;i<=segments;i++){
       const t=i/segments;
       const center=path.getPointAt(t);
+      centers.push(center);
       // Match the projected diameter used by the SVG at the four ports.
       const portScale=.038/radius;
       const scale=portScale+(1-portScale)*T.MathUtils.smoothstep(t,0,.13);
@@ -112,41 +114,150 @@ export function createCableScene(renderer,live=false){
       terminal.add(collar);
     }
     scene.add(terminal);
-    if(live)strands.push({vertices,rest:vertices.array.slice(),segments,sides,terminal,tip:terminal.position.clone(),tangent:path.getTangentAt(1),length:path.getLength()});
+    if(live){
+      vertices.setUsage(T.DynamicDrawUsage);
+      tube.attributes.normal.setUsage(T.DynamicDrawUsage);
+      strands.push({mesh,tube,vertices,rest:vertices.array.slice(),centers,
+        shape:centers.map(center=>center.clone()),offsets:new Float32Array(2*centers.length),
+        segments,sides,terminal,restRotation:terminal.quaternion.clone(),edited:false,dirty:false});
+    }
   }
 
   const vertical=new T.Vector3(0,1,0);
-  const direction=new T.Vector3();
+  const tangent=new T.Vector3();
+  const previousTangent=new T.Vector3();
+  const normal=new T.Vector3();
+  const binormal=new T.Vector3();
+  const radial=new T.Vector3();
+  const rotation=new T.Quaternion();
+  const raycaster=new T.Raycaster();
+  const pointer=new T.Vector2();
+  const projected=new T.Vector3();
+  const targets=strands.flatMap(({mesh,terminal})=>[mesh,terminal]);
+  let hoverX=0,hoverY=0;
+  function flexAt(t){
+    // Hold the first section still at the port. The free length takes up the pull.
+    return T.MathUtils.smoothstep(t,.07,.45)*(.68+.32*t);
+  }
+
+  function pickCable(x,y){
+    raycaster.setFromCamera(pointer.set(x,y),camera);
+    const [hit]=raycaster.intersectObjects(targets);
+    if(!hit)return;
+    const strand=strands.findIndex(({mesh,terminal})=>hit.object===mesh||hit.object.parent===terminal);
+    const t=hit.object===strands[strand].mesh?hit.uv?.x??1:1;
+    const scale=(cameraDistance-hit.point.z)/cameraDistance*7.4;
+    return {strand,t,scale,initial:/** @type {Float32Array|undefined} */(undefined)};
+  }
+
+  /** @param {NonNullable<ReturnType<typeof pickCable>>} grab */
+  function moveCable(grab,x,y){
+    const strand=strands[grab.strand];
+    const {offsets,segments}=strand;
+    grab.initial??=offsets.slice();
+    const dx=x*grab.scale*width/height;
+    const dy=y*grab.scale;
+    const t=Math.max(1/segments,grab.t);
+    // Let long pulls carry more of the wire while keeping earlier bends in place.
+    const reach=.17+.24*T.MathUtils.smoothstep(Math.hypot(dx,dy),1,9);
+    for(let ring=1;ring<=segments;ring++){
+      const progress=ring/segments;
+      const weight=T.MathUtils.smoothstep(progress,0,Math.min(t,.13))*
+        (1-T.MathUtils.smoothstep(Math.abs(progress-t),0,reach));
+      offsets[ring*2]=grab.initial[ring*2]+dx*weight;
+      offsets[ring*2+1]=grab.initial[ring*2+1]+dy*weight;
+    }
+    strand.edited=strand.dirty=true;
+    renderer.shadowMap.needsUpdate=true;
+    redraw();
+  }
+
+  function resetCables(){
+    for(const strand of strands){
+      if(!strand.edited)continue;
+      strand.offsets.fill(0);
+      strand.edited=false;
+      strand.dirty=true;
+    }
+    renderer.shadowMap.needsUpdate=true;
+    draw();
+  }
+
+  function redraw(){
+    draw(hoverX,hoverY);
+  }
+
+  function setView(fullWidth,fullHeight,left,top,viewWidth,viewHeight){
+    camera.setViewOffset(fullWidth,fullHeight,left,top,viewWidth,viewHeight);
+  }
+
+  function hitPaths(viewWidth,viewHeight){
+    function point(position){
+      projected.copy(position).project(camera);
+      return `${((projected.x+1)*viewWidth/2).toFixed(1)} ${((1-projected.y)*viewHeight/2).toFixed(1)}`;
+    }
+    return strands.map(({shape,terminal})=>{
+      radial.set(0,.239,0).applyQuaternion(terminal.quaternion).add(terminal.position);
+      return `M${shape.map(point).join('L')}L${point(radial)}`;
+    });
+  }
+
   function draw(horizontal=0,verticalPull=0){
+    const hoverChanged=hoverX!==horizontal||hoverY!==verticalPull;
+    hoverX=horizontal;
+    hoverY=verticalPull;
     if(live){
       for(const [index,strand] of strands.entries()){
-        const {vertices,rest,segments,sides,terminal,tip,tangent,length}=strand;
+        if(!hoverChanged&&!strand.dirty)continue;
+        strand.dirty=false;
+        const {tube,vertices,rest,centers,shape,segments,sides,terminal,restRotation,offsets}=strand;
         const response=1-index*.08;
+        const x=horizontal*response;
+        const y=verticalPull*response;
+        const z=horizontal*.35-verticalPull*.24;
         for(let ring=0;ring<=segments;ring++){
-          const t=ring/segments;
-          // Hold the first section still at the port. The free length takes up the pull.
-          const flex=T.MathUtils.smoothstep(t,.07,.45);
-          const bulge=flex*(.68+.32*t);
-          const dx=horizontal*bulge*response;
-          const dy=verticalPull*bulge*response;
-          const dz=(horizontal*.35-verticalPull*.24)*bulge;
-          for(let side=0;side<=sides;side++){
-            const vertex=ring*(sides+1)+side;
-            const offset=vertex*3;
-            vertices.setXYZ(vertex,rest[offset]+dx,rest[offset+1]+dy,rest[offset+2]+dz);
+          const flex=flexAt(ring/segments);
+          const center=centers[ring];
+          shape[ring].set(center.x+x*flex+offsets[ring*2],center.y+y*flex+offsets[ring*2+1],center.z+z*flex);
+        }
+        if(!strand.edited&&!x&&!y&&!z){
+          vertices.array.set(rest);
+          terminal.quaternion.copy(restRotation);
+        }else{
+          // Transport each tube cross-section along the new centerline.
+          previousTangent.copy(tube.tangents[0]);
+          normal.copy(tube.normals[0]);
+          for(let ring=0;ring<=segments;ring++){
+            tangent.subVectors(shape[Math.min(ring+1,segments)],shape[Math.max(0,ring-1)]);
+            if(tangent.lengthSq()<1e-10)tangent.copy(previousTangent);
+            tangent.normalize();
+            normal.applyQuaternion(rotation.setFromUnitVectors(previousTangent,tangent));
+            binormal.crossVectors(tangent,normal);
+            previousTangent.copy(tangent);
+            const center=centers[ring];
+            const position=shape[ring];
+            for(let side=0;side<=sides;side++){
+              const vertex=ring*(sides+1)+side;
+              const offset=vertex*3;
+              radial.set(rest[offset]-center.x,rest[offset+1]-center.y,rest[offset+2]-center.z);
+              const u=radial.dot(tube.normals[ring]);
+              const v=radial.dot(tube.binormals[ring]);
+              radial.copy(position).addScaledVector(normal,u).addScaledVector(binormal,v);
+              vertices.setXYZ(vertex,radial.x,radial.y,radial.z);
+            }
           }
+          terminal.quaternion.setFromUnitVectors(vertical,tangent);
         }
         vertices.needsUpdate=true;
-        const depth=horizontal*.35-verticalPull*.24;
-        terminal.position.copy(tip).add(direction.set(horizontal*response,verticalPull*response,depth));
-        direction.multiplyScalar(.32/length).add(tangent);
-        terminal.quaternion.setFromUnitVectors(vertical,direction.normalize());
+        tube.computeVertexNormals();
+        tube.computeBoundingSphere();
+        terminal.position.copy(shape[segments]);
       }
     }
     renderer.render(scene,camera);
   }
 
-  return {draw,dispose(){
+  return {draw,redraw,setView,hitPaths,pickCable,moveCable,resetCables,dispose(){
     scene.traverse(object=>{
       object.geometry?.dispose();
       object.material?.dispose();
