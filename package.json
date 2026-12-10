@@ -12,9 +12,10 @@
     "build": "next build",
     "build:pages": "node scripts/build-pages.mjs",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "check:locales": "node scripts/check-locales.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "lint": "eslint . --max-warnings=0"
   },
   "dependencies": {
     "@fontsource-variable/cormorant-garamond": "^5",
@@ -43,6 +44,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "latest",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
     "tailwindcss": "^4",
     "typescript": "^5.9"
   }

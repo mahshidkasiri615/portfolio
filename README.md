@@ -11,6 +11,14 @@ Open http://localhost:3000. The first visit uses the browser's language preferen
 
 `npm run build` creates the production build. `npm run start` serves it.
 
+## Project structure
+
+- `app/` contains the localized routes, metadata, API entry point, and global styles.
+- `features/` groups each part of the site with its components, data, and styles. The homepage composes the hero, about, projects, experience, skills, lab, and contact sections. Case studies and both project galleries live in `features/projects/`.
+- `shared/` contains the section heading, locale font configuration, and site URLs. Routing configuration lives in `i18n/` and translations in `messages/`.
+
+The portfolio sections render on the server. Client components handle interactions such as the galleries, navigation, and lab demos. The lab loads each secondary demo when selected and reserves the panel's height while it loads.
+
 ## Microsoft Clarity
 
 The shared locale layout loads Clarity project `zqkd2zlkuo` once per browser document, after page load and only when a visitor allows analytics in the top bar's **Privacy settings**. Visitors can change the stored choice from any page. Clarity receives consent through Consent V2, with advertising storage denied.
@@ -66,6 +74,7 @@ The artwork uses live WebGL on supported devices and an optimized static poster 
 
 ```sh
 npm run check:locales
+npm run lint
 npm run typecheck
 npx playwright install chromium
 npm run test:e2e

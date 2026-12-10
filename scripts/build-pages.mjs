@@ -13,7 +13,7 @@ if (siteUrl.protocol !== 'https:' || siteUrl.href !== siteUrl.origin + '/') {
 const workDirectory = join(root, '.next-pages');
 await mkdir(workDirectory, {recursive: true});
 const staging = await mkdtemp(join(workDirectory, 'build-'));
-const staticApp = ['app', 'components', 'i18n', 'lib', 'messages', 'public'];
+const staticApp = ['app', 'features', 'i18n', 'messages', 'public', 'shared'];
 const buildFiles = ['next.config.ts', 'package.json', 'postcss.config.mjs', 'tsconfig.json', 'scripts/fonts.mjs'];
 const serverRoutes = resolve(root, 'app/api');
 

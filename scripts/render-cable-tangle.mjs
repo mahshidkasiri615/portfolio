@@ -5,7 +5,7 @@ const modules=new Map([
   ['/three.module.js','../node_modules/three/build/three.module.js'],
   ['/three.core.js','../node_modules/three/build/three.core.js'],
   ['/room.js','../node_modules/three/examples/jsm/environments/RoomEnvironment.js'],
-  ['/cable-scene.mjs','../components/narrative/cable-scene.mjs'],
+  ['/cable-scene.mjs','../features/narrative/cable-scene.mjs'],
 ]);
 
 const browser=await chromium.launch({

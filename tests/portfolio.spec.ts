@@ -36,6 +36,22 @@ test('the project gallery opens the selected case study',async({page})=>{
   await expect(page).toHaveURL(/\/en\/projects\/lyndom$/);
   await expect(page.locator('#panels h3')).toHaveText(['Store','Management','Client']);
 });
+
+test('the case study loads the full-size image when the gallery opens', async ({page}) => {
+  await page.goto('/en/projects/lyndom');
+  const gallery = page.getByRole('region', {name: 'Project images'});
+  const expand = gallery.getByRole('button', {name: 'Expand image'});
+  const dialog = gallery.getByRole('dialog', {includeHidden: true});
+
+  await expect(dialog.locator('img')).toHaveCount(0);
+  await expand.click();
+  await expect(dialog).toBeVisible();
+  await expect.poll(() => dialog.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(dialog.locator('img')).toHaveCount(0);
+  await expect(expand).toBeFocused();
+});
 test('experience lab runs the six demos without moving the page layout',async({page})=>{
   test.setTimeout(60_000);
   await page.setViewportSize({width:1440,height:900});

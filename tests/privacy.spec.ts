@@ -37,7 +37,7 @@ test('top-bar privacy settings control Clarity across pages and tabs', async ({p
   await expect(closeIcon.locator('svg')).toBeVisible();
   await expect(closeIcon).toHaveText('');
   const englishDialogBox = (await dialog.boundingBox())!;
-  expect((await closeIcon.boundingBox())!.x).toBeLessThan(englishDialogBox.x + englishDialogBox.width / 2);
+  expect((await closeIcon.boundingBox())!.x).toBeGreaterThan(englishDialogBox.x + englishDialogBox.width / 2);
   await closeIcon.click();
   await page.getByRole('link', {name: 'Lyndom | ERP System with Store, Management, and Client Portals'}).click();
   await expect(page).toHaveURL(/\/en\/projects\/lyndom$/);
